@@ -1,0 +1,10 @@
+﻿@import "tailwindcss";
+
+:root {
+  --color-ink: #1a1a1a;
+  --color-gold: #c9a96e;
+  --color-ivory: #faf7f2;
+  --color-stone: #e8e2d9;
+}
+
+body { background: var(--color-ivory); color: var(--color-ink); }
