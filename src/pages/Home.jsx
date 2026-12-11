@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <main>
       <section className="h-[80vh] flex items-center justify-center relative overflow-hidden">
-        <img src="https://picsum.photos/seed/aurahero/1600/900" alt="" className="absolute inset-0 w-full h-full object-cover"/>
+        <img src="https://i.pinimg.com/1200x/8f/de/ed/8fdeedd7a76d6be11c4d2cc35d2fdcf6.jpg" alt="" className="absolute inset-0 w-full h-full object-cover"/>
         <div className="absolute inset-0 bg-black/40"/>
         <div className="relative text-center text-white">
           <p className="uppercase tracking-[0.3em] text-sm mb-4">New Collection</p>
