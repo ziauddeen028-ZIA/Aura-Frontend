@@ -10,7 +10,7 @@ export default function AdminDashboard() {
 
   const load = () => {
     getProducts().then(d => setProducts(Array.isArray(d) ? d : []))
-    fetch('${API_BASE_URL}/enquiries')
+    fetch(`${API_BASE_URL}/enquiries`)
       .then(r => r.json())
       .then(d => setEnquiries(Array.isArray(d) ? d : []))
   }

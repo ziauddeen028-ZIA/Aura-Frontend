@@ -13,7 +13,7 @@ export default function Contact() {
 
   const submit = async e => {
     e.preventDefault()
-    await fetch('${API_BASE_URL}/enquiries', {
+    await fetch(`${API_BASE_URL}/enquiries`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form),
