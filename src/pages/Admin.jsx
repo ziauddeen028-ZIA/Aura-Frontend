@@ -22,7 +22,7 @@ export default function Admin() {
     fd.append('sizes', form.sizes)
     fd.append('colors', form.colors)
     Array.from(files).forEach(f => fd.append('images[]', f))
-    const r = await fetch('${API_BASE_URL}/products', {
+    const r = await fetch(`${API_BASE_URL}/products`, {
       method: 'POST',
       body: fd,
       headers: { 'X-Admin-Token': 'secret123' },
