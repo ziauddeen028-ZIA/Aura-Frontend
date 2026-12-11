@@ -1,4 +1,4 @@
-﻿import Contact from './Contact'
+import Contact from './Contact'
 
 export default function Home() {
   return (
@@ -13,16 +13,37 @@ export default function Home() {
           <a href="/products" className="inline-block bg-white text-stone-900 px-8 py-3 uppercase tracking-wide text-sm">Shop Now</a>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="font-serif text-3xl mb-8 text-center">Featured</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {['Evening Gown','Silk Midi','Linen Wrap'].map((n,i)=>(
-            <div key={i} className="group">
-              <div className="aspect-[3/4] bg-stone-200 rounded overflow-hidden mb-3">
-                <img src={`https://picsum.photos/seed/dress${i}/600/800`} alt={n} className="w-full h-full object-cover group-hover:scale-105 transition"/>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div className="text-center mb-10 sm:mb-12">
+          <p className="text-xs uppercase tracking-[0.25em] text-stone-500 mb-2">
+            Curated Selection
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl text-stone-900 tracking-tight">
+            Featured
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 lg:gap-8">
+          {['Evening Gown', 'Silk Midi', 'Linen Wrap'].map((n, i) => (
+            <div
+              key={i}
+              className="group flex flex-col bg-white border border-stone-200 rounded-xl overflow-hidden shadow-xs hover:shadow-md hover:border-stone-300 transition-all duration-200"
+            >
+              <div className="aspect-[4/5] bg-[#faf7f2] border-b border-stone-100 overflow-hidden">
+                <img
+                  src={`https://picsum.photos/seed/dress${i}/600/800`}
+                  alt={n}
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                />
               </div>
-              <p className="font-medium">{n}</p>
-              <p className="text-stone-500 text-sm">$189.00</p>
+              <div className="p-4 sm:p-5 flex items-baseline justify-between gap-3">
+                <h3 className="font-serif text-base sm:text-lg text-stone-900 leading-snug group-hover:text-stone-700 transition-colors">
+                  {n}
+                </h3>
+                <p className="text-sm font-medium text-stone-600 tabular-nums shrink-0">
+                  $189.00
+                </p>
+              </div>
             </div>
           ))}
         </div>
