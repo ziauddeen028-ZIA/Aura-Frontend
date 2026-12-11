@@ -9,6 +9,7 @@ import Contact from './pages/Contact'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Admin from './pages/Admin'
+import AdminEdit from './pages/AdminEdit'
 import AdminDashboard from './pages/AdminDashboard'
 import AdminLogin from './pages/AdminLogin';
 import Cart from './pages/Cart'
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="/signup" element={<Signup />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/admin/edit/:id" element={<AdminEdit />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/cart" element={<Cart />} />
         </Routes>
