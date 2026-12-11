@@ -76,7 +76,7 @@ export default function Products() {
                 <img
                   src={
                     p.images?.[0]?.path
-                      ? `${BACKEND_URL}/storage/${p.images[0].path}`
+                      ? (p.images[0].path.startsWith('http') ? p.images[0].path : `${BACKEND_URL}/storage/${p.images[0].path}`)
                       : `https://picsum.photos/seed/${p.id}/600/800`
                   }
                   alt={p.name}

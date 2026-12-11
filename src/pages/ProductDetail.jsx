@@ -54,7 +54,7 @@ export default function ProductDetail() {
           data.images?.find(img => img.is_primary)?.path ||
           data.images?.[0]?.path
         const image = primaryPath
-          ? `${BACKEND_URL}/storage/${primaryPath}`
+          ? (primaryPath.startsWith('http') ? primaryPath : `${BACKEND_URL}/storage/${primaryPath}`)
           : `https://picsum.photos/seed/${data.id}/600/800`
 
         setP({
