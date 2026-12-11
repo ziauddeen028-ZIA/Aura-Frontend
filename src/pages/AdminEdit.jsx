@@ -13,7 +13,7 @@ export default function AdminEdit() {
   })
 
   useEffect(() => {
-    fetch(`http://127.0.0.1:8000/api/products/${id}`)
+    fetch(`${API_BASE_URL}/products/${id}`)
       .then(r => r.json())
       .then(p =>
         setForm({
@@ -28,7 +28,7 @@ export default function AdminEdit() {
 
   const submit = async e => {
     e.preventDefault()
-    await fetch(`http://127.0.0.1:8000/api/products/${id}`, {
+    await fetch(`${API_BASE_URL}/products/${id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',

@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { useCart } from '../context/CartContext'
+import { BACKEND_URL } from '../config/api'
 import { getProduct } from '../api'
 
 export default function ProductDetail() {
@@ -53,7 +54,7 @@ export default function ProductDetail() {
           data.images?.find(img => img.is_primary)?.path ||
           data.images?.[0]?.path
         const image = primaryPath
-          ? `http://127.0.0.1:8000/storage/${primaryPath}`
+          ? `${BACKEND_URL}/storage/${primaryPath}`
           : `https://picsum.photos/seed/${data.id}/600/800`
 
         setP({

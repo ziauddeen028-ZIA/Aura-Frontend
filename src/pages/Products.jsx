@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { getProducts } from '../api'
+import { BACKEND_URL } from '../config/api'
 
 export default function Products() {
   const [q, setQ] = useState('')
@@ -75,7 +76,7 @@ export default function Products() {
                 <img
                   src={
                     p.images?.[0]?.path
-                      ? `http://127.0.0.1:8000/storage/${p.images[0].path}`
+                      ? `${BACKEND_URL}/storage/${p.images[0].path}`
                       : `https://picsum.photos/seed/${p.id}/600/800`
                   }
                   alt={p.name}

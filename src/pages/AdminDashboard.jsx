@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getProducts } from '../api'
+import { API_BASE_URL } from '../config/api'
 import { Link, useNavigate } from 'react-router-dom'
 
 export default function AdminDashboard() {
@@ -9,7 +10,7 @@ export default function AdminDashboard() {
 
   const load = () => {
     getProducts().then(d => setProducts(Array.isArray(d) ? d : []))
-    fetch('http://127.0.0.1:8000/api/enquiries')
+    fetch('${API_BASE_URL}/enquiries')
       .then(r => r.json())
       .then(d => setEnquiries(Array.isArray(d) ? d : []))
   }
@@ -20,7 +21,7 @@ export default function AdminDashboard() {
 
   const del = async id => {
     if (!confirm('Delete?')) return
-    await fetch(`http://127.0.0.1:8000/api/products/${id}`, {
+    await fetch(`${API_BASE_URL}/products/${id}`, {
       method: 'DELETE',
       headers: { 'X-Admin-Token': 'secret123' },
     })

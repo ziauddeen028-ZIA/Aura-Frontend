@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { API_BASE_URL } from '../config/api'
 import { Link } from 'react-router-dom'
 
 export default function Admin() {
@@ -21,7 +22,7 @@ export default function Admin() {
     fd.append('sizes', form.sizes)
     fd.append('colors', form.colors)
     Array.from(files).forEach(f => fd.append('images[]', f))
-    const r = await fetch('http://127.0.0.1:8000/api/products', {
+    const r = await fetch('${API_BASE_URL}/products', {
       method: 'POST',
       body: fd,
       headers: { 'X-Admin-Token': 'secret123' },
