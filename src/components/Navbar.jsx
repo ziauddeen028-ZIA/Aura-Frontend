@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { useCart } from '../context/CartContext'
+import { useAuth } from '../context/AuthContext'
 
 export default function Navbar() {
   const { count, items, total, remove } = useCart()
+  const { user, logout } = useAuth()
   const [open, setOpen] = useState(false)
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-stone-200">
@@ -15,7 +17,7 @@ export default function Navbar() {
           <Link to="/contact">Contact</Link>
         </nav>
         <div className="flex items-center gap-4">
-          <Link to="/login" className="text-sm text-stone-700">Login</Link>
+          {user ? <button onClick={logout} className="w-8 h-8 rounded-full bg-stone-900 text-white text-sm">{user.name.charAt(0).toUpperCase()}</button> : <Link to="/login" className="text-sm text-stone-700">Login</Link>}
           <Link to="/admin/login" className="text-sm text-stone-700">Admin</Link>
           <button type="button" onClick={() => setOpen(true)} className="relative z-10">
             <Link to='/cart'>

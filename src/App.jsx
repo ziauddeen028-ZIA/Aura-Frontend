@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { CartProvider } from './context/CartContext'
+import { AuthProvider } from './context/AuthContext'
 import Navbar from './components/Navbar'
 import Home from './pages/Home'
 import Products from './pages/Products'
@@ -14,7 +15,7 @@ import Cart from './pages/Cart'
 
 export default function App() {
   return (
-    <CartProvider>
+    <AuthProvider><CartProvider>
       <BrowserRouter>
         <Navbar />
         <Routes>
@@ -30,6 +31,6 @@ export default function App() {
           <Route path="/cart" element={<Cart />} />
         </Routes>
       </BrowserRouter>
-    </CartProvider>
+    </CartProvider></AuthProvider>
   )
 }

@@ -1,8 +1,25 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 export default function Signup() {
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [err, setErr] = useState('')
   const [showPassword, setShowPassword] = useState(false)
+  const { register } = useAuth()
+  const nav = useNavigate()
+
+  const submit = async e => {
+    e.preventDefault()
+    try {
+      await register(name, email, password)
+      nav('/')
+    } catch (e) {
+      setErr(e.message)
+    }
+  }
 
   return (
     <main className="min-h-[calc(100vh-4.25rem)] flex items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
@@ -19,52 +36,58 @@ export default function Signup() {
           </p>
         </div>
 
-        <form className="space-y-5">
+        <form onSubmit={submit} className="space-y-5">
           <div>
             <label
-              htmlFor="full-name"
+              htmlFor="signup-name"
               className="block text-xs font-medium uppercase tracking-wider text-stone-700 mb-1.5"
             >
               Full Name
             </label>
             <input
-              id="full-name"
+              id="signup-name"
               type="text"
               autoComplete="name"
               placeholder="Jane Doe"
+              value={name}
+              onChange={e => setName(e.target.value)}
               className="w-full px-3.5 py-2.5 bg-[#faf7f2]/60 border border-stone-300 rounded-lg text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-900 focus:ring-1 focus:ring-stone-900 transition-colors"
             />
           </div>
 
           <div>
             <label
-              htmlFor="email"
+              htmlFor="signup-email"
               className="block text-xs font-medium uppercase tracking-wider text-stone-700 mb-1.5"
             >
               Email
             </label>
             <input
-              id="email"
+              id="signup-email"
               type="email"
               autoComplete="email"
               placeholder="you@example.com"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
               className="w-full px-3.5 py-2.5 bg-[#faf7f2]/60 border border-stone-300 rounded-lg text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-900 focus:ring-1 focus:ring-stone-900 transition-colors"
             />
           </div>
 
           <div>
             <label
-              htmlFor="password"
+              htmlFor="signup-password"
               className="block text-xs font-medium uppercase tracking-wider text-stone-700 mb-1.5"
             >
               Password
             </label>
             <div className="relative">
               <input
-                id="password"
+                id="signup-password"
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="new-password"
                 placeholder="Create a password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
                 className="w-full px-3.5 py-2.5 pr-10 bg-[#faf7f2]/60 border border-stone-300 rounded-lg text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-900 focus:ring-1 focus:ring-stone-900 transition-colors"
               />
               <button
@@ -110,6 +133,15 @@ export default function Signup() {
             </div>
           </div>
 
+          {err && (
+            <p
+              role="alert"
+              className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-3.5 py-2.5"
+            >
+              {err}
+            </p>
+          )}
+
           <button
             type="submit"
             className="w-full bg-stone-900 hover:bg-stone-800 text-white py-3 px-4 rounded-lg text-xs font-medium uppercase tracking-widest transition-colors cursor-pointer mt-2"
@@ -125,7 +157,7 @@ export default function Signup() {
               to="/login"
               className="text-stone-900 font-medium underline underline-offset-4 hover:text-stone-700 transition-colors"
             >
-              Login
+              Sign in
             </Link>
           </p>
         </div>
