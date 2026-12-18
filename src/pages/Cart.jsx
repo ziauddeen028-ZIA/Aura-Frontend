@@ -6,8 +6,8 @@ export default function Cart() {
 
   if (items.length === 0) {
     return (
-      <main className="min-h-[calc(100vh-4.25rem)] flex items-center justify-center px-4 py-12 sm:px-6">
-        <div className="w-full max-w-md bg-white border border-stone-200 rounded-xl shadow-sm p-8 text-center">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16">
+        <div className="w-full max-w-md mx-auto bg-white border border-stone-200 rounded-xl shadow-sm p-8 text-center">
           <p className="text-xs uppercase tracking-[0.25em] text-stone-500 mb-2">
             Aura
           </p>
@@ -31,7 +31,7 @@ export default function Cart() {
   const itemCount = items.reduce((sum, x) => sum + x.qty, 0)
 
   return (
-    <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 pb-6 mb-8 border-b border-stone-200">
         <div>
           <p className="text-xs uppercase tracking-[0.25em] text-stone-500 mb-1.5">

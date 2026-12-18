@@ -19,12 +19,18 @@ export default function Navbar() {
         <div className="flex items-center gap-4">
           {user ? <button onClick={logout} className="w-8 h-8 rounded-full bg-stone-900 text-white text-sm">{user.name.charAt(0).toUpperCase()}</button> : <Link to="/login" className="text-sm text-stone-700">Login</Link>}
           <Link to="/admin/login" className="text-sm text-stone-700">Admin</Link>
-          <button type="button" onClick={() => setOpen(true)} className="relative z-10">
-            <Link to='/cart'>
-              <span className="text-stone-900">Cart</span>
-            </Link>
-            {count > 0 && <span className="absolute -top-2 -right-3 bg-stone-900 text-white text-xs rounded-full px-2">{count}</span>}
-          </button>
+          <Link
+            to="/cart"
+            onClick={() => setOpen(false)}
+            className="relative z-10 inline-flex items-center"
+          >
+            <span className="text-sm text-stone-900">Cart</span>
+            {count > 0 && (
+              <span className="absolute -top-2 -right-3 bg-stone-900 text-white text-xs rounded-full px-2">
+                {count}
+              </span>
+            )}
+          </Link>
         </div>
       </div>
       {open && (
