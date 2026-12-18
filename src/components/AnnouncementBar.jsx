@@ -11,7 +11,7 @@ export default function AnnouncementBar() {
     <div
       role="region"
       aria-label="Promotional announcements"
-      className="w-full overflow-hidden bg-gradient-to-r from-[#09122c] via-[#1b3688] to-[#09122c] text-white h-10 sm:h-[42px] flex items-center select-none"
+      className="w-full overflow-hidden bg-stone-900 text-[#faf7f2] border-b border-stone-800 h-10 sm:h-[42px] flex items-center select-none"
     >
       <div className="animate-announcement-marquee">
         {[0, 1].map(groupIndex => (
@@ -25,12 +25,12 @@ export default function AnnouncementBar() {
                 key={`${groupIndex}-${idx}`}
                 className="flex items-center shrink-0"
               >
-                <span className="text-xs sm:text-sm font-bold tracking-wide whitespace-nowrap">
+                <span className="text-xs sm:text-sm font-medium tracking-wider whitespace-nowrap">
                   {msg}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="text-white/50 font-normal px-6 sm:px-8"
+                  className="text-[#c9a96e]/70 font-normal px-6 sm:px-8"
                 >
                   |
                 </span>
