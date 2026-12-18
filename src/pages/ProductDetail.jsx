@@ -3,11 +3,13 @@ import { useEffect, useRef, useState } from 'react'
 import { useCart } from '../context/CartContext'
 import { BACKEND_URL } from '../config/api'
 import { getProduct } from '../api'
+import { ProductDetailSkeleton } from '../components/Skeleton'
 
 export default function ProductDetail() {
   const { id } = useParams()
   const [p, setP] = useState(null)
   const [loadedId, setLoadedId] = useState(null)
+  const [error, setError] = useState('')
   const [size, setSize] = useState('')
   const [color, setColor] = useState('')
   const [qty, setQty] = useState(1)
@@ -68,11 +70,13 @@ export default function ProductDetail() {
         setSize(sizes[0] ?? '')
         setColor(colors[0] ?? '')
         setQty(1)
+        setError('')
         setLoadedId(id)
       })
       .catch(() => {
         if (!active) return
         setP(null)
+        setError('Unable to load product details. Please try again later.')
         setLoadedId(id)
       })
 
@@ -82,11 +86,29 @@ export default function ProductDetail() {
   }, [id])
 
   if (loading) {
+    return <ProductDetailSkeleton />
+  }
+
+  if (error) {
     return (
       <main className="min-h-[calc(100vh-4.25rem)] flex items-center justify-center px-4 py-12">
-        <p className="text-sm uppercase tracking-widest text-stone-500">
-          Loading product...
-        </p>
+        <div
+          role="alert"
+          className="w-full max-w-md bg-white border border-red-200 rounded-xl shadow-sm p-8 text-center"
+        >
+          <p className="text-xs uppercase tracking-[0.25em] text-stone-500 mb-2">
+            Aura
+          </p>
+          <h1 className="font-serif text-2xl text-stone-900 mb-2">
+            {error}
+          </h1>
+          <Link
+            to="/products"
+            className="inline-block mt-4 bg-stone-900 hover:bg-stone-800 text-white px-6 py-2.5 rounded-lg text-xs font-medium uppercase tracking-widest transition-colors"
+          >
+            Back to Shop
+          </Link>
+        </div>
       </main>
     )
   }

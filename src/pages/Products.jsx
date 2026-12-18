@@ -2,13 +2,30 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { getProducts } from '../api'
 import { BACKEND_URL } from '../config/api'
+import { ProductGridSkeleton } from '../components/Skeleton'
 
 export default function Products() {
   const [q, setQ] = useState('')
   const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   useEffect(() => {
-    getProducts().then(setProducts)
+    let active = true
+    getProducts()
+      .then(data => {
+        if (!active) return
+        setProducts(Array.isArray(data) ? data : [])
+        setLoading(false)
+      })
+      .catch(() => {
+        if (!active) return
+        setError('Unable to load products. Please try again later.')
+        setLoading(false)
+      })
+    return () => {
+      active = false
+    }
   }, [])
 
   const filtered = products.filter(p =>
@@ -58,7 +75,16 @@ export default function Products() {
         </div>
       </div>
 
-      {filtered.length === 0 ? (
+      {loading && products.length === 0 ? (
+        <ProductGridSkeleton count={8} />
+      ) : error ? (
+        <div
+          role="alert"
+          className="bg-white border border-red-200 rounded-xl p-8 text-center"
+        >
+          <p className="text-sm text-red-700">{error}</p>
+        </div>
+      ) : filtered.length === 0 ? (
         <div className="bg-white border border-stone-200 rounded-xl p-10 text-center">
           <p className="text-sm text-stone-500">
             No products found{q ? ` for "${q}"` : ''}.

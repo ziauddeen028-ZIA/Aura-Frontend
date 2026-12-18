@@ -2,17 +2,30 @@ import { useEffect, useState } from 'react'
 import { getProducts } from '../api'
 import { API_BASE_URL } from '../config/api'
 import { Link, useNavigate } from 'react-router-dom'
+import { AdminDashboardSkeleton } from '../components/Skeleton'
 
 export default function AdminDashboard() {
   const navigate = useNavigate()
   const [products, setProducts] = useState([])
   const [enquiries, setEnquiries] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   const load = () => {
-    getProducts().then(d => setProducts(Array.isArray(d) ? d : []))
-    fetch(`${API_BASE_URL}/enquiries`)
-      .then(r => r.json())
-      .then(d => setEnquiries(Array.isArray(d) ? d : []))
+    Promise.all([
+      getProducts(),
+      fetch(`${API_BASE_URL}/enquiries`).then(r => r.json()),
+    ])
+      .then(([prodData, enqData]) => {
+        setProducts(Array.isArray(prodData) ? prodData : [])
+        setEnquiries(Array.isArray(enqData) ? enqData : [])
+        setError('')
+        setLoading(false)
+      })
+      .catch(() => {
+        setError('Unable to load dashboard data. Please try again later.')
+        setLoading(false)
+      })
   }
 
   useEffect(() => {
@@ -64,7 +77,18 @@ export default function AdminDashboard() {
         </Link>
       </div>
 
-      <section
+      {loading && products.length === 0 && enquiries.length === 0 ? (
+        <AdminDashboardSkeleton />
+      ) : error ? (
+        <div
+          role="alert"
+          className="bg-white border border-red-200 rounded-xl p-8 text-center"
+        >
+          <p className="text-sm text-red-700">{error}</p>
+        </div>
+      ) : (
+        <>
+          <section
         className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-10"
         aria-label="Store statistics"
       >
@@ -204,6 +228,8 @@ export default function AdminDashboard() {
           )}
         </div>
       </section>
+        </>
+      )}
     </main>
   )
 }

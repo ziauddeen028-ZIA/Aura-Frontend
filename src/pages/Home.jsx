@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getProducts } from '../api'
 import { BACKEND_URL } from '../config/api'
+import { ProductGridSkeleton } from '../components/Skeleton'
 import Contact from './Contact'
 
 const heroImages = [
@@ -18,10 +19,28 @@ function img(p) {
 
 export default function Home() {
   const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [slide, setSlide] = useState(0)
   const [paused, setPaused] = useState(false)
 
-  useEffect(() => { getProducts().then(d => setProducts(Array.isArray(d) ? d : [])) }, [])
+  useEffect(() => {
+    let active = true
+    getProducts()
+      .then(d => {
+        if (!active) return
+        setProducts(Array.isArray(d) ? d : [])
+        setLoading(false)
+      })
+      .catch(() => {
+        if (!active) return
+        setError('Unable to load featured products.')
+        setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
 
   useEffect(() => {
     if (paused) return
@@ -72,17 +91,32 @@ export default function Home() {
       </section>
       <section className="max-w-7xl mx-auto px-6 py-20">
         <h2 className="font-serif text-3xl mb-8 text-center">Featured</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {featured.map(p=>(
-            <Link to={`/products/${p.id}`} key={p.id} className="group">
-              <div className="aspect-[3/4] bg-stone-200 rounded overflow-hidden mb-3">
-                <img src={img(p)} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition"/>
-              </div>
-              <p className="font-medium">{p.name}</p>
-              <p className="text-stone-500 text-sm">${Number(p.price).toFixed(2)}</p>
-            </Link>
-          ))}
-        </div>
+        {loading && products.length === 0 ? (
+          <ProductGridSkeleton
+            count={3}
+            gridClass="grid grid-cols-1 md:grid-cols-3 gap-8"
+            aspectClass="aspect-[3/4]"
+          />
+        ) : error ? (
+          <div
+            role="alert"
+            className="bg-white border border-red-200 rounded-xl p-8 text-center"
+          >
+            <p className="text-sm text-red-700">{error}</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {featured.map(p=>(
+              <Link to={`/products/${p.id}`} key={p.id} className="group">
+                <div className="aspect-[3/4] bg-stone-200 rounded overflow-hidden mb-3">
+                  <img src={img(p)} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition"/>
+                </div>
+                <p className="font-medium">{p.name}</p>
+                <p className="text-stone-500 text-sm">${Number(p.price).toFixed(2)}</p>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
       <Contact />
     </main>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { API_BASE_URL } from '../config/api'
+import { AdminEditSkeleton } from '../components/Skeleton'
 
 export default function AdminEdit() {
   const { id } = useParams()
@@ -12,11 +13,19 @@ export default function AdminEdit() {
     sizes: '',
     colors: '',
   })
+  const [loadedId, setLoadedId] = useState(null)
+  const [error, setError] = useState('')
+  const loading = loadedId !== id
 
   useEffect(() => {
+    let active = true
     fetch(`${API_BASE_URL}/products/${id}`)
-      .then(r => r.json())
-      .then(p =>
+      .then(r => {
+        if (!r.ok) throw new Error('Failed to load product')
+        return r.json()
+      })
+      .then(p => {
+        if (!active) return
         setForm({
           name: p.name,
           price: p.price,
@@ -24,7 +33,17 @@ export default function AdminEdit() {
           sizes: '',
           colors: '',
         })
-      )
+        setError('')
+        setLoadedId(id)
+      })
+      .catch(() => {
+        if (!active) return
+        setError('Unable to load product details.')
+        setLoadedId(id)
+      })
+    return () => {
+      active = false
+    }
   }, [id])
 
   const submit = async e => {
@@ -63,7 +82,17 @@ export default function AdminEdit() {
         </Link>
       </div>
 
-      <section className="bg-white border border-stone-200 rounded-xl shadow-xs p-6 sm:p-8">
+      {loading ? (
+        <AdminEditSkeleton />
+      ) : error ? (
+        <div
+          role="alert"
+          className="bg-white border border-red-200 rounded-xl p-8 text-center"
+        >
+          <p className="text-sm text-red-700">{error}</p>
+        </div>
+      ) : (
+        <section className="bg-white border border-stone-200 rounded-xl shadow-xs p-6 sm:p-8">
         <form onSubmit={submit} className="space-y-8">
           <div>
             <h2 className="font-serif text-lg text-stone-900 pb-3 mb-4 border-b border-stone-100">
@@ -183,6 +212,7 @@ export default function AdminEdit() {
           </div>
         </form>
       </section>
+      )}
     </main>
   )
 }
