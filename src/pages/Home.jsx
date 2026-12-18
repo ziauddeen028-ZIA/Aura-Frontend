@@ -8,7 +8,7 @@ const heroImages = [
   'https://i.pinimg.com/1200x/8f/de/ed/8fdeedd7a76d6be11c4d2cc35d2fdcf6.jpg',
   'https://i.pinimg.com/1200x/aa/ec/bb/aaecbb349c10303473248e39b7644bc5.jpg',
   'https://i.pinimg.com/736x/77/95/a5/7795a5ae880a308369457a4ad9ba6546.jpg',
-  '/images/dont-quit-sweatshirt.png',
+  '/dont-quit-sweatshirt.png',
 ]
 
 function img(p) {
