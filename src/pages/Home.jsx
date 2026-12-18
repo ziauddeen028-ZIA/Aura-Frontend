@@ -6,7 +6,7 @@ import Contact from './Contact'
 
 const heroImages = [
   'https://i.pinimg.com/1200x/8f/de/ed/8fdeedd7a76d6be11c4d2cc35d2fdcf6.jpg',
-  'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=80',
+  'https://i.pinimg.com/1200x/aa/ec/bb/aaecbb349c10303473248e39b7644bc5.jpg',
   'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80',
   'https://images.unsplash.com/photo-1483985988635-7672835d01b3?auto=format&fit=crop&w=1600&q=80',
 ]
